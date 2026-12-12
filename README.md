@@ -124,6 +124,22 @@ The number check is cheap and catches the most common kind of made-up detail in 
 2. **Same story, different outlet:** headlines are compared by shared keywords. *"Acme raises $40 million Series B to expand its AI support platform"* and *"Acme lands $40M Series B for its AI customer support platform"* are merged into one entry with "also covered by …".
 3. **Already sent:** URLs from earlier runs (and their merged duplicates) are stored in SQLite for 90 days.
 
+## Interactive Telegram bot
+
+Besides the one-shot digest, there is a menu-driven bot where every user sets up their own digest with buttons, no commands to remember:
+
+- **Sources:** switch 15 built-in feeds on and off (tech, AI labs, Hacker News, two Persian outlets) or add any RSS/Atom link; the link is checked before it's saved
+- **Topics:** AI, Big Tech, Security, Policy, Startups, Gadgets, or everything
+- **Settings:** Persian or English interface, delivery hour, time zone, stories per digest, weekends on/off
+- **Digest view:** stories grouped by topic, paged with ◀️ ▶️ and topic shortcuts, edited in place so the chat stays clean
+
+```bash
+echo "TELEGRAM_BOT_TOKEN=123:abc" > .env
+python -m digest.bot
+```
+
+It uses long polling, so it runs from a laptop or any small server without a public URL. Settings live in `bot.db` (SQLite). Bot name, photo and description are set once in BotFather or with `setMyDescription` / `setMyProfilePhoto`; the images are in `assets/`. No model is involved: summaries are extractive, and news stays in the language of its source.
+
 ## Running it every morning for free
 
 `.github/workflows/digest.yml` runs the digest on GitHub Actions. Add your keys as repository secrets, uncomment the `schedule` block, and the "already sent" database is kept between runs with the Actions cache. Each digest is also uploaded as a build artifact.
@@ -142,9 +158,11 @@ digest/
   deliver.py     file, Telegram, Slack, email
   store.py       SQLite "already sent" list
   prompts/summarize.txt
+  bot/           interactive Telegram bot (menus, per-user prefs, scheduler)
+assets/          bot banner and avatar
 feeds.toml       example config
 examples/        a real digest produced by the offline mode
-tests/           21 tests against local fixture feeds, no network needed
+tests/           31 tests against local fixture feeds and a fake Telegram API, no network needed
 ```
 
 ## Tests

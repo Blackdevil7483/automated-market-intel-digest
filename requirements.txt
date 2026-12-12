@@ -1,3 +1,5 @@
 # No runtime dependencies: everything uses the Python 3.11+ standard library.
 # Only needed to run the tests:
 pytest>=8
+# Time zone data for the bot on Windows (Linux and macOS already have it):
+tzdata; sys_platform == "win32"
