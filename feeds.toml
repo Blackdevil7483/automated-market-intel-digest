@@ -1,0 +1,32 @@
+# Sources are read in order. When two feeds carry the same story, the first one wins.
+
+[digest]
+title = "Tech & AI Market Digest"
+window_hours = 24
+max_items = 15
+max_per_source = 5
+
+[[sources]]
+name = "Ars Technica"
+url = "https://feeds.arstechnica.com/arstechnica/technology-lab"
+
+[[sources]]
+name = "The Verge"
+url = "https://www.theverge.com/rss/index.xml"
+
+[[sources]]
+name = "Hacker News"
+url = "https://hnrss.org/frontpage?points=150"
+fetch_full_text = true   # HN items are just links, grab the article itself
+
+[filters]
+# leave include empty to keep everything
+include = []
+exclude = ["deal of the day", "best deals", "sponsored", "gift guide", "coupon"]
+
+[topics]
+"AI & Models" = ["ai", "openai", "anthropic", "gemini", "llm", "model", "chatgpt", "nvidia"]
+"Big Tech" = ["apple", "google", "microsoft", "meta", "amazon"]
+"Policy & Legal" = ["eu", "lawsuit", "regulat", "court", "ftc", "antitrust", "privacy"]
+"Security" = ["breach", "hack", "vulnerab", "malware", "ransomware", "exploit"]
+"Startups & Funding" = ["raises", "funding", "series a", "series b", "acquire", "ipo", "valuation"]

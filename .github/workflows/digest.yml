@@ -1,0 +1,39 @@
+# Runs the digest on GitHub's free runners and sends it wherever the secrets
+# point (Telegram / Slack / email). Turn on the schedule once secrets are set.
+name: daily digest
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: "0 6 * * 1-5"   # 06:00 UTC, weekdays
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # keep the "already sent" list between runs
+      - uses: actions/cache@v4
+        with:
+          path: seen.db
+          key: seen-db-${{ github.run_id }}
+          restore-keys: seen-db-
+
+      - name: Build and send digest
+        env:
+          DIGEST_API_BASE: ${{ secrets.DIGEST_API_BASE }}
+          DIGEST_API_KEY: ${{ secrets.DIGEST_API_KEY }}
+          DIGEST_MODEL: ${{ secrets.DIGEST_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: python -m digest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest
+          path: digests/
