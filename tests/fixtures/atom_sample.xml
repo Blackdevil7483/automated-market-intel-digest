@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Another Outlet</title>
+  <entry>
+    <title>Acme lands $40M Series B for its AI customer support platform</title>
+    <link rel="alternate" href="https://another.example.org/2026/12/acme-funding"/>
+    <updated>2026-12-10T11:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Acme closed a $40 million round.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Hackers exploit unpatched VPN flaw at dozens of companies</title>
+    <link href="https://another.example.org/2026/12/vpn-flaw"/>
+    <published>2026-12-10T07:15:00Z</published>
+    <content type="html">&lt;p&gt;Attackers are exploiting a vulnerability in a popular VPN appliance. Security researchers counted at least 60 compromised companies.&lt;/p&gt;</content>
+  </entry>
+</feed>

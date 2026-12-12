@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Sample Tech News</title>
+  <item>
+    <title>Acme raises $40 million Series B to expand its AI support platform</title>
+    <link>https://news.example.com/acme-series-b?utm_source=rss&amp;utm_medium=feed</link>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 GMT</pubDate>
+    <description><![CDATA[<p>Acme, a startup that builds AI agents for customer support, raised $40 million in a Series B round led by Northwind Ventures. The company says it now serves 1,200 businesses and plans to open an office in Berlin next year. Competitors include several larger help-desk vendors that have added similar features.</p>]]></description>
+  </item>
+  <item>
+    <title>Deal of the day: 40% off wireless earbuds</title>
+    <link>https://news.example.com/deal-earbuds</link>
+    <pubDate>Thu, 10 Dec 2026 08:00:00 GMT</pubDate>
+    <description>Sponsored deal.</description>
+  </item>
+  <item>
+    <title>Regulators open antitrust probe into cloud pricing</title>
+    <link>https://news.example.com/cloud-probe/</link>
+    <pubDate>Wed, 09 Dec 2026 15:30:00 GMT</pubDate>
+    <content:encoded><![CDATA[<p>European regulators opened an antitrust investigation into how three large cloud providers price data transfers. The probe follows complaints from smaller hosting companies. A decision is not expected before 2028.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title></title>
+    <link>https://news.example.com/no-title</link>
+  </item>
+</channel>
+</rss>
