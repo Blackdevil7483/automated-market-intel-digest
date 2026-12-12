@@ -146,6 +146,16 @@ pip install pytest
 python -m pytest -q
 ```
 
+## Limitations & next steps
+
+- **Feeds only.** Sources without RSS/Atom (most competitor pricing pages, LinkedIn) aren't covered. Some sites also block non-browser clients; TechCrunch, for example, answers 403, and it shows up as a failed source in the run report.
+- **Offline summaries are extractive.** Without a model, the summary is the two most relevant sentences from the article, which is accurate but sometimes reads choppy.
+- **Topic grouping is keyword-based.** It works for clear categories; overlapping topics land in whichever has the most keyword hits.
+- **Headline dedupe can miss heavy rewrites.** Two outlets covering the same story with completely different wording will both appear.
+- **The number check catches wrong figures, not wrong wording.** A model can still paraphrase badly without adding new numbers.
+
+Next: per-competitor watchlists (page-change detection for sites without feeds), a weekly roll-up mode, and an HTML email template.
+
 ## About the data
 
 `examples/sample-digest.md` is real output from public RSS feeds (December 2026), generated in offline mode, so its summaries are extractive rather than LLM-written. The feeds in `tests/fixtures/` are synthetic: the companies and stories in them are made up.
