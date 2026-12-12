@@ -8,6 +8,14 @@
 
 Runs on Python's standard library alone. The LLM is optional: without an API key it writes extractive summaries, so the whole thing works for free, including on GitHub Actions.
 
+**Who it's for:** founders, product and marketing teams who want one short daily brief on their market instead of a dozen open tabs, without paying for a monitoring tool.
+
+## See it run
+
+A real offline run on today's feeds (the full file is in [`examples/sample-digest.md`](examples/sample-digest.md)):
+
+![digest run](docs/p2-digest.png)
+
 ---
 
 ## Pipeline

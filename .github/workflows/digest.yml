@@ -1,5 +1,9 @@
 # Runs the digest on GitHub's free runners and sends it wherever the secrets
 # point (Telegram / Slack / email). Turn on the schedule once secrets are set.
+#
+# Setup after forking: Settings > Secrets and variables > Actions, add
+# TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID (or SLACK_WEBHOOK_URL),
+# then run "daily digest" once from the Actions tab.
 name: daily digest
 
 on:
